@@ -1,0 +1,138 @@
+{% extends 'collecte/base.html' %}
+{% block title %}Tableau de bord — GreenCollect{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-speedometer2 me-2"></i>Tableau de bord</h1>
+
+<!-- Compteurs globaux -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-weight display-5 text-success"></i>
+                <div>
+                    <div class="text-muted small">Volume total collecté</div>
+                    <div class="fs-3 fw-bold text-success">{{ total_kg|floatformat:1 }} kg</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-box-seam display-5 text-primary"></i>
+                <div>
+                    <div class="text-muted small">Nombre de dépôts</div>
+                    <div class="fs-3 fw-bold text-primary">{{ nb_depots }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-geo-alt display-5 text-warning"></i>
+                <div>
+                    <div class="text-muted small">Sites de collecte</div>
+                    <div class="fs-3 fw-bold text-warning">{{ nb_sites }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Volume par type de déchet -->
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h5 class="mb-3"><i class="bi bi-bar-chart me-2"></i>Volume par type de déchet</h5>
+            {% for t in par_type %}
+            <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1">
+                    <span>
+                        <span class="badge badge-{{ t.nom|lower }} me-1">{{ t.nom }}</span>
+                    </span>
+                    <small class="text-muted">{{ t.total_kg|default:0|floatformat:1 }} kg</small>
+                </div>
+                {% if total_kg > 0 and t.total_kg %}
+                <div class="progress" style="height: 10px;">
+                    <div class="progress-bar"
+                         style="width: {% widthratio t.total_kg total_kg 100 %}%; background-color: {{ t.couleur_hex }};"
+                         role="progressbar"></div>
+                </div>
+                {% else %}
+                <div class="progress" style="height:10px;"><div class="progress-bar" style="width:0%"></div></div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p class="text-muted">Aucune donnée.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Top 5 sites -->
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h5 class="mb-3"><i class="bi bi-trophy me-2"></i>Top 5 sites de collecte</h5>
+            <table class="table table-hover table-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Site</th>
+                        <th class="text-end">Volume (kg)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for site in par_site %}
+                    <tr>
+                        <td><span class="badge bg-secondary">{{ forloop.counter }}</span></td>
+                        <td>{{ site.nom_site }}</td>
+                        <td class="text-end fw-semibold text-success">{{ site.total_kg|default:0|floatformat:1 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="text-muted text-center">Aucun site.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Derniers dépôts -->
+    <div class="col-12">
+        <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Derniers dépôts enregistrés</h5>
+                <a href="{% url 'ajouter_depot' %}" class="btn btn-gc btn-sm">
+                    <i class="bi bi-plus-circle me-1"></i>Nouveau dépôt
+                </a>
+            </div>
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Type</th>
+                        <th>Quantité (kg)</th>
+                        <th>Site</th>
+                        <th>Date de ramassage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for depot in derniers_depots %}
+                    <tr>
+                        <td>
+                            <span class="badge badge-{{ depot.type_dechet.nom|lower }}">
+                                {{ depot.type_dechet.nom }}
+                            </span>
+                        </td>
+                        <td>{{ depot.quantite|floatformat:1 }}</td>
+                        <td>{{ depot.site_collecte.nom_site }}</td>
+                        <td>{{ depot.date_ramassage|date:"d/m/Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-muted text-center">Aucun dépôt enregistré.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'collecte/base.html' %}
+{% block title %}Liste des Notifications — GreenCollect{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-list-ul me-2"></i>Notifications</h1>
+    <a href="{% url 'ajouter_notification' %}" class="btn btn-gc">
+        <i class="bi bi-plus-circle me-1"></i>Nouveau Notifications
+    </a>
+</div>
+
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>id</th>
+                <th>notifications</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for x in notification %}
+            <tr>
+                <td>{{ x.id}} </td>
+                <td>{{ x.notifications }}</td>
+                
+                <td class="text-end">
+                    <a href="{% url 'modifier_notification' x.pk %}" class="btn btn-outline-primary btn-sm me-1">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <a href="{% url 'supprimer_notification' x.pk %}" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center text-muted py-4">
+                    <i class="bi bi-inbox display-6 d-block mb-2"></i>
+                    Aucun dépôt trouvé.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

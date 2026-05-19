@@ -1,0 +1,17 @@
+[
+  {"model": "collecte.typedechet", "pk": 1, "fields": {"nom": "Plastique", "code_recyclage": "PLA-01", "consignes": "Bouteilles, flacons, emballages plastique. Rincer avant dépôt."}},
+  {"model": "collecte.typedechet", "pk": 2, "fields": {"nom": "Verre", "code_recyclage": "VER-02", "consignes": "Bouteilles et bocaux en verre. Enlever les bouchons."}},
+  {"model": "collecte.typedechet", "pk": 3, "fields": {"nom": "Papier", "code_recyclage": "PAP-03", "consignes": "Journaux, magazines, cartons aplatis."}},
+  {"model": "collecte.typedechet", "pk": 4, "fields": {"nom": "Métal", "code_recyclage": "MET-04", "consignes": "Boîtes de conserve, cannettes. Écraser si possible."}},
+
+  {"model": "collecte.sitecollecte", "pk": 1, "fields": {"nom_site": "Centre de tri Sidi Moumen", "adresse": "Sidi Moumen, Casablanca", "capacite_max": 5000}},
+  {"model": "collecte.sitecollecte", "pk": 2, "fields": {"nom_site": "Point d'apport Maarif", "adresse": "Boulevard Zerktouni, Maarif, Casablanca", "capacite_max": 2000}},
+  {"model": "collecte.sitecollecte", "pk": 3, "fields": {"nom_site": "Déchetterie Ain Sebaa", "adresse": "Zone industrielle Ain Sebaa, Casablanca", "capacite_max": 8000}},
+
+  {"model": "collecte.dechet", "pk": 1, "fields": {"type_dechet": 1, "quantite": 320.5, "site_collecte": 1, "date_ramassage": "2025-04-15"}},
+  {"model": "collecte.dechet", "pk": 2, "fields": {"type_dechet": 2, "quantite": 680.0, "site_collecte": 2, "date_ramassage": "2025-04-20"}},
+  {"model": "collecte.dechet", "pk": 3, "fields": {"type_dechet": 3, "quantite": 215.0, "site_collecte": 1, "date_ramassage": "2025-04-22"}},
+  {"model": "collecte.dechet", "pk": 4, "fields": {"type_dechet": 4, "quantite": 540.0, "site_collecte": 3, "date_ramassage": "2025-04-28"}},
+  {"model": "collecte.dechet", "pk": 5, "fields": {"type_dechet": 1, "quantite": 890.0, "site_collecte": 3, "date_ramassage": "2025-05-01"}},
+  {"model": "collecte.dechet", "pk": 6, "fields": {"type_dechet": 2, "quantite": 430.5, "site_collecte": 1, "date_ramassage": "2025-05-02"}}
+]

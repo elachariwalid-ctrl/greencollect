@@ -1,0 +1,48 @@
+{% extends 'collecte/base.html' %}
+{% block title %}Sites de collecte — GreenCollect{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-geo-alt me-2"></i>Sites de collecte</h1>
+
+<div class="card p-3">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Nom du site</th>
+                <th>Adresse</th>
+                <th>Capacité max (kg)</th>
+                <th>Total collecté (kg)</th>
+                <th>Nb dépôts</th>
+                <th>Taux de remplissage</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for site in sites %}
+            <tr>
+                <td class="fw-semibold">{{ site.nom_site }}</td>
+                <td class="text-muted">{{ site.adresse }}</td>
+                <td>{{ site.capacite_max|floatformat:0 }}</td>
+                <td class="text-success fw-semibold">{{ site.total_kg|default:0|floatformat:1 }}</td>
+                <td>{{ site.nb_depots }}</td>
+                <td>
+                    {% if site.total_kg and site.capacite_max %}
+                        {% widthratio site.total_kg site.capacite_max 100 as pct %}
+                        <div class="progress" style="height: 12px; min-width: 100px;">
+                            <div class="progress-bar bg-success" role="progressbar"
+                                 style="width: {{ pct }}%"></div>
+                        </div>
+                        <small class="text-muted">{{ pct }}%</small>
+                    {% else %}
+                        <span class="text-muted">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted py-4">Aucun site enregistré.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,121 @@
+/* ============================================================
+   GreenCollect — main.css
+   Styles principaux de l'application
+   ============================================================ */
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+    --gc-green:        #2e7d32;
+    --gc-green-light:  #4caf50;
+    --gc-green-bg:     #f1f8e9;
+    --gc-sidebar-w:    220px;
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+body {
+    background-color: var(--gc-green-bg);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+h1, h2, h3 {
+    color: var(--gc-green);
+}
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+    background-color: var(--gc-green) !important;
+}
+
+.navbar-brand,
+.navbar .nav-link,
+.navbar .text-white {
+    color: #ffffff !important;
+}
+
+.navbar .nav-link:hover {
+    opacity: 0.85;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────── */
+.sidebar {
+    background: #ffffff;
+    border-right: 3px solid var(--gc-green-light);
+    min-height: calc(100vh - 56px);
+    padding: 1.5rem 1rem;
+}
+
+.sidebar .nav-link {
+    color: #333333 !important;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    padding: 0.6rem 1rem;
+    transition: background 0.2s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: var(--gc-green-bg);
+    color: var(--gc-green) !important;
+    font-weight: 600;
+}
+
+/* ── Cards ───────────────────────────────────────────────────── */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card {
+    border-left: 5px solid var(--gc-green-light);
+}
+
+/* ── Badges type déchet ──────────────────────────────────────── */
+.badge-verre     { background-color: #28a745; color: #fff; }
+.badge-papier    { background-color: #007bff; color: #fff; }
+.badge-plastique { background-color: #ffc107; color: #333; }
+.badge-metal,
+.badge-métal     { background-color: #6c757d; color: #fff; }
+
+/* ── Bouton principal ────────────────────────────────────────── */
+.btn-gc {
+    background-color: var(--gc-green);
+    color: #ffffff;
+    border: none;
+}
+
+.btn-gc:hover {
+    background-color: #1b5e20;
+    color: #ffffff;
+}
+
+/* ── Tableau ─────────────────────────────────────────────────── */
+.table thead th {
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+}
+
+/* ── Formulaires ─────────────────────────────────────────────── */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gc-green-light);
+    box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.2);
+}
+
+/* ── Barre de progression ─────────────────────────────────────── */
+.progress {
+    border-radius: 6px;
+}
+
+/* ── Login card ──────────────────────────────────────────────── */
+.login-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 767.98px) {
+    .sidebar {
+        display: none !important;
+    }
+}
